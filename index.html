@@ -781,6 +781,9 @@
                     </form>
                 </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn-plain me-auto" id="deletePromptBtn" hidden>
+                        <i class="bi bi-trash"></i>Delete
+                    </button>
                     <button type="button" class="btn-plain" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn-plain" id="savePromptBtn">Save snippet</button>
                 </div>
@@ -851,6 +854,7 @@
         const replaceInput = document.getElementById('replaceInput');
         const varsInput = document.getElementById('varsInput');
         const savePromptBtn = document.getElementById('savePromptBtn');
+        const deletePromptBtn = document.getElementById('deletePromptBtn');
         const loadingSpinner = document.getElementById('loadingSpinner');
         const toastContainer = document.getElementById('toastContainer');
 
@@ -1320,11 +1324,21 @@
         addPromptBtn.addEventListener('click', function() {
             currentEditIndex = -1;
             modalTitle.textContent = 'Add snippet';
+            deletePromptBtn.hidden = true;
             setTriggerField(null);
             setReplaceField(null);
             varsInput.value = '';
             clearValidation();
             promptModal.show();
+        });
+
+        // Delete from the edit dialog, so it works from every view
+        deletePromptBtn.addEventListener('click', function() {
+            if (currentEditIndex < 0) return;
+            if (deletePrompt(currentEditIndex)) {
+                currentEditIndex = -1;
+                promptModal.hide();
+            }
         });
 
         function clearValidation() {
@@ -1751,6 +1765,7 @@
             currentEditIndex = index;
             const prompt = prompts[index];
             modalTitle.textContent = 'Edit snippet';
+            deletePromptBtn.hidden = false;
             setTriggerField(prompt);
             setReplaceField(prompt);
             varsInput.value = prompt.vars ? jsyaml.dump(prompt.vars).trim() : '';
@@ -1792,25 +1807,28 @@
             showToast(`Duplicated as ${triggerLabel(newPrompt)}`, 'success');
         }
 
-        // Delete prompt with confirmation
+        // Delete prompt with confirmation; returns true when deleted
         function deletePrompt(index) {
             if (index < 0 || index >= prompts.length) {
                 showToast('Invalid snippet index', 'error');
-                return;
+                return false;
             }
 
             const prompt = prompts[index];
-            if (confirm(`Delete the snippet "${triggerLabel(prompt)}"?`)) {
-                const beltSlot = toolbeltSlotOf(index);
-                if (beltSlot >= 0) {
-                    toolbelt.splice(beltSlot, 1);
-                    saveToolbelt();
-                }
-                prompts.splice(index, 1);
-                hasUnsavedChanges = true;
-                renderPrompts();
-                showToast('Snippet deleted', 'success');
+            if (!confirm(`Delete the snippet "${triggerLabel(prompt)}"? It is removed for good when you Save to file.`)) {
+                return false;
             }
+
+            const beltSlot = toolbeltSlotOf(index);
+            if (beltSlot >= 0) {
+                toolbelt.splice(beltSlot, 1);
+                saveToolbelt();
+            }
+            prompts.splice(index, 1);
+            hasUnsavedChanges = true;
+            renderPrompts();
+            showToast('Snippet deleted. Save to file to make it permanent.', 'success');
+            return true;
         }
 
         // Escape HTML to prevent XSS
