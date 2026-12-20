@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prompt Library</title>
+    <title>Espanso Configuration Manager</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='28' height='16' x='2' y='8' rx='2' fill='%23000'/><rect width='24' height='2' x='4' y='20' fill='%23fff'/><rect width='2' height='2' x='6' y='12' fill='%23fff'/><rect width='2' height='2' x='10' y='12' fill='%23fff'/><rect width='2' height='2' x='14' y='12' fill='%23fff'/><rect width='2' height='2' x='18' y='12' fill='%23fff'/><rect width='2' height='2' x='22' y='12' fill='%23fff'/><rect width='2' height='2' x='26' y='12' fill='%23fff'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -12,14 +15,17 @@
             --ocean-primary: #0a1428;
             --ocean-secondary: #1e3a5f;
             --ocean-accent: #2d5aa0;
-            --ocean-light: #4a90a4;
-            --silver-primary: #c0c5ce;
-            --silver-accent: #dfe1e8;
-            --silver-bright: #ffffff;
-            --glow-blue: #00d4ff;
-            --error-red: #ff4757;
-            --success-green: #2ed573;
-            --warning-yellow: #ffa502;
+            --text: #c0c5ce;
+            --text-strong: #ffffff;
+            --text-muted: rgba(192, 197, 206, 0.65);
+            --line: rgba(192, 197, 206, 0.18);
+            --line-strong: rgba(192, 197, 206, 0.4);
+            --panel: rgba(10, 20, 40, 0.35);
+            --panel-strong: rgba(10, 20, 40, 0.55);
+            --error: #e5534b;
+            --ok: #3fb950;
+            --warn: #d29922;
+            --cp-font: 'JetBrains Mono', ui-monospace, Consolas, monospace;
         }
 
         * {
@@ -28,60 +34,79 @@
 
         body {
             background: linear-gradient(135deg, var(--ocean-primary) 0%, var(--ocean-secondary) 50%, var(--ocean-accent) 100%);
+            background-attachment: fixed;
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--silver-primary);
+            font-family: var(--cp-font);
+            font-size: 15px;
+            color: var(--text);
         }
 
-        .glass-panel {
-            background: rgba(30, 58, 95, 0.3);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(192, 197, 206, 0.1);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 20, 40, 0.3);
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-strong);
+            font-weight: 600;
         }
 
+        .muted {
+            color: var(--text-muted);
+        }
+
+        /* Header */
         .header {
-            background: linear-gradient(90deg, var(--ocean-accent), var(--ocean-light));
-            padding: 2rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.8; }
+            background: rgba(10, 20, 40, 0.25);
+            border-bottom: 1px solid var(--line);
+            padding: 2rem 0 1.5rem;
         }
 
         .title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, var(--silver-bright), var(--glow-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-strong);
+            letter-spacing: -0.01em;
         }
 
-        .file-input-wrapper {
-            position: relative;
-            display: inline-block;
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.4rem;
+        }
+
+        /* Panels */
+        .glass-panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        /* Buttons: one plain style */
+        .btn-plain,
+        .file-input-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-strong);
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.15s ease, border-color 0.15s ease;
         }
 
-        .file-input-wrapper:hover {
-            transform: translateY(-2px);
+        .btn-plain:hover,
+        .btn-plain:focus-visible,
+        .file-input-label:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.7);
+            color: var(--text-strong);
+        }
+
+        .btn-icon {
+            padding: 0.35rem 0.55rem;
+            font-size: 0.85rem;
         }
 
         .file-input-wrapper input[type=file] {
@@ -89,300 +114,488 @@
             left: -9999px;
         }
 
-        .file-input-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(45deg, var(--ocean-accent), var(--ocean-light));
-            color: var(--silver-bright);
-            padding: 12px 24px;
-            border-radius: 50px;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        .file-input-wrapper input[type=file]:focus-visible + .file-input-label {
+            border-color: rgba(255, 255, 255, 0.7);
         }
 
-        .file-input-label:hover {
-            background: linear-gradient(45deg, var(--ocean-light), var(--glow-blue));
-            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
-            border-color: var(--glow-blue);
-        }
-
-        .prompt-card {
-            background: rgba(45, 90, 160, 0.2);
-            border: 1px solid rgba(74, 144, 164, 0.3);
-            border-radius: 15px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .prompt-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .prompt-card:hover::before {
-            left: 100%;
-        }
-
-        .prompt-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--glow-blue);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
-        }
-
-        .trigger-badge {
-            background: linear-gradient(45deg, var(--glow-blue), var(--ocean-light));
-            color: var(--ocean-primary);
-            font-weight: 600;
-            font-family: 'Courier New', monospace;
-            padding: 0.4rem 0.8rem;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-bottom: 0.5rem;
-            box-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
-        }
-
-        .replace-content {
-            background: rgba(16, 31, 55, 0.6);
-            border: 1px solid rgba(74, 144, 164, 0.2);
-            border-radius: 10px;
-            padding: 1rem;
-            font-family: 'Courier New', monospace;
-            color: var(--silver-accent);
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
+        /* Fields */
         .search-box {
-            background: rgba(30, 58, 95, 0.4);
-            border: 2px solid rgba(74, 144, 164, 0.3);
-            border-radius: 50px;
-            color: var(--silver-bright);
-            padding: 12px 20px;
-            transition: all 0.3s ease;
+            background: var(--panel-strong);
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            color: var(--text-strong);
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 0.65rem 0.9rem;
         }
 
         .search-box:focus {
-            background: rgba(30, 58, 95, 0.6);
-            border-color: var(--glow-blue);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-            color: var(--silver-bright);
+            background: var(--panel-strong);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+            color: var(--text-strong);
+        }
+
+        .search-box:disabled {
+            background: rgba(10, 20, 40, 0.3);
+            color: var(--text-muted);
         }
 
         .search-box::placeholder {
-            color: rgba(192, 197, 206, 0.7);
+            color: var(--text-muted);
         }
 
-        .btn-futuristic {
-            background: linear-gradient(45deg, var(--ocean-accent), var(--ocean-light));
-            color: var(--silver-bright);
-            border: 2px solid transparent;
-            padding: 10px 20px;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            font-weight: 500;
+        .form-label {
+            color: var(--text-strong);
+            font-size: 0.85rem;
         }
 
-        .btn-futuristic:hover {
-            background: linear-gradient(45deg, var(--ocean-light), var(--glow-blue));
-            color: var(--silver-bright);
-            border-color: var(--glow-blue);
-            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
-            transform: translateY(-1px);
-        }
-
+        /* Count */
         .stats-card {
-            background: rgba(0, 212, 255, 0.1);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            border-radius: 15px;
-            padding: 1rem;
-            text-align: center;
-            transition: all 0.3s ease;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.45rem 1rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            height: 100%;
         }
 
         .stats-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--glow-blue);
-            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-strong);
         }
 
+        .stats-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* List view */
+        .prompt-card {
+            background: rgba(10, 20, 40, 0.3);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .prompt-card:hover {
+            border-color: var(--line-strong);
+        }
+
+        .trigger-badge {
+            display: inline-block;
+            color: var(--text-strong);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            padding: 0.2rem 0.55rem;
+            margin-bottom: 0.5rem;
+            word-break: break-all;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--text-muted);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 0.05rem 0.4rem;
+            font-size: 0.75rem;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        .replace-content {
+            background: rgba(5, 12, 26, 0.45);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            color: var(--text);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        /* Folded: about eight lines, then "Show all" opens the full text */
+        .replace-content.folded {
+            max-height: calc(0.85rem * 1.55 * 8 + 1.7rem);
+            overflow: hidden;
+        }
+
+        .fold-toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .fold-toggle:hover,
+        .fold-toggle:focus-visible {
+            color: var(--text-strong);
+        }
+
+        /* Grid view */
+        .grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .trigger-chip {
+            position: relative;
+            background: rgba(10, 20, 40, 0.3);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .trigger-chip:hover,
+        .trigger-chip:focus-visible {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--line-strong);
+            outline: none;
+        }
+
+        .trigger-chip .trigger-text {
+            color: var(--text-strong);
+            font-weight: 600;
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        /* Controls: search, view switch (Cards | Grid | List), Toolbelt, count */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.75rem;
+            align-items: stretch;
+        }
+
+        .controls-bar .search-box {
+            flex: 1 1 260px;
+            width: auto;
+            min-width: 0;
+        }
+
+        .controls-bar .stats-card {
+            height: auto;
+            align-items: center;
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .seg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: transparent;
+            color: var(--text);
+            border: 0;
+            border-right: 1px solid var(--line);
+            padding: 0.55rem 0.85rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .seg-btn:last-child {
+            border-right: 0;
+        }
+
+        .seg-btn:hover,
+        .seg-btn:focus-visible {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-strong);
+        }
+
+        .seg-btn[aria-pressed="true"] {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--text-strong);
+        }
+
+        .btn-plain[aria-pressed="true"] {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-plain:disabled,
+        .btn-plain:disabled:hover {
+            opacity: 0.35;
+            cursor: default;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--line-strong);
+        }
+
+        /* Star: add to or remove from the toolbelt */
+        .star-btn {
+            background: none;
+            border: 0;
+            color: var(--text-muted);
+            padding: 0.2rem 0.35rem;
+            border-radius: 6px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .star-btn:hover,
+        .star-btn:focus-visible,
+        .star-btn.on {
+            color: var(--text-strong);
+        }
+
+        .star-btn:hover,
+        .star-btn:focus-visible {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .trigger-chip .star-btn {
+            position: absolute;
+            top: 0.3rem;
+            right: 0.3rem;
+        }
+
+        /* Compact list view */
+        .list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: auto minmax(7rem, 13rem) minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.45rem 0.6rem;
+            background: rgba(10, 20, 40, 0.3);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .list-row:hover,
+        .list-row:focus-visible {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--line-strong);
+            outline: none;
+        }
+
+        .list-trigger {
+            color: var(--text-strong);
+            font-weight: 600;
+            font-size: 0.88rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .list-preview {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .list-tags {
+            white-space: nowrap;
+        }
+
+        .list-tags .tag:first-child {
+            margin-left: 0;
+        }
+
+        /* Toolbelt view: eight ranked slots */
+        .belt-view {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .belt-view .prompt-card {
+            margin-bottom: 0;
+        }
+
+        /* Slots stay compact: four lines, then "Show all" */
+        .belt-view .replace-content.folded {
+            max-height: calc(0.85rem * 1.55 * 4 + 1.7rem);
+        }
+
+        .belt-hint {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .slot-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            flex-shrink: 0;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            color: var(--text-strong);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .drag-handle {
+            color: var(--text-muted);
+            cursor: grab;
+            padding: 0.2rem;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .belt-empty {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px dashed var(--line-strong);
+            border-radius: 10px;
+            padding: 0.85rem 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .belt-slot.dragging {
+            opacity: 0.5;
+        }
+
+        .belt-slot.drop-target,
+        .belt-empty.drop-target {
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Empty state */
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
-            color: var(--silver-primary);
-            opacity: 0.8;
+            color: var(--text-muted);
         }
 
         .empty-state i {
-            font-size: 4rem;
-            color: var(--ocean-light);
+            font-size: 3rem;
+            color: var(--text-muted);
+            display: block;
             margin-bottom: 1rem;
         }
 
-        .scrollbar::-webkit-scrollbar {
+        .empty-state h3 {
+            font-size: 1.2rem;
+        }
+
+        .scrollbar::-webkit-scrollbar,
+        .replace-content::-webkit-scrollbar {
             width: 8px;
         }
 
-        .scrollbar::-webkit-scrollbar-track {
-            background: rgba(30, 58, 95, 0.3);
-            border-radius: 4px;
+        .scrollbar::-webkit-scrollbar-track,
+        .replace-content::-webkit-scrollbar-track {
+            background: transparent;
         }
 
-        .scrollbar::-webkit-scrollbar-thumb {
-            background: var(--ocean-light);
+        .scrollbar::-webkit-scrollbar-thumb,
+        .replace-content::-webkit-scrollbar-thumb {
+            background: rgba(192, 197, 206, 0.3);
             border-radius: 4px;
         }
 
         .scrollbar::-webkit-scrollbar-thumb:hover {
-            background: var(--glow-blue);
-        }
-
-        .grid-view {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1rem;
-            padding: 1rem;
-        }
-
-        .trigger-chip {
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(74, 144, 164, 0.3));
-            border: 2px solid rgba(0, 212, 255, 0.3);
-            border-radius: 15px;
-            padding: 1rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .trigger-chip::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
-            transform: scale(0);
-            transition: transform 0.3s ease;
-        }
-
-        .trigger-chip:hover::before {
-            transform: scale(1);
-        }
-
-        .trigger-chip:hover {
-            border-color: var(--glow-blue);
-            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
-            transform: translateY(-3px);
-        }
-
-        .trigger-chip .trigger-text {
-            font-family: 'Courier New', monospace;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--glow-blue);
-            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
-            position: relative;
-            z-index: 2;
+            background: rgba(192, 197, 206, 0.5);
         }
 
         .fade-in {
-            animation: fadeIn 0.5s ease-in;
+            animation: fadeIn 0.2s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        /* Toast Notification Styles */
+        /* Toasts: state shows only in the left border */
         .toast-container {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            z-index: 1050;
+            z-index: 1060;
         }
 
         .custom-toast {
-            background: rgba(30, 58, 95, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--ocean-light);
-            color: var(--silver-bright);
-            border-radius: 10px;
-            padding: 16px;
+            background: rgba(10, 20, 40, 0.94);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--line-strong);
+            color: var(--text-strong);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
             margin-bottom: 10px;
-            min-width: 300px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.3s ease-out;
+            min-width: min(300px, calc(100vw - 40px));
+            max-width: min(440px, calc(100vw - 40px));
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            animation: slideIn 0.2s ease-out;
         }
 
         @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
 
-        .toast-success {
-            border-color: var(--success-green);
-            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
-        }
+        .toast-success { border-left-color: var(--ok); }
+        .toast-error { border-left-color: var(--error); }
+        .toast-warning { border-left-color: var(--warn); }
 
-        .toast-error {
-            border-color: var(--error-red);
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
-        }
-
-        .toast-warning {
-            border-color: var(--warning-yellow);
-            box-shadow: 0 5px 15px rgba(255, 165, 2, 0.3);
-        }
-
-        /* Validation Error Styles */
+        /* Form errors */
         .is-invalid {
-            border-color: var(--error-red) !important;
-            box-shadow: 0 0 10px rgba(255, 71, 87, 0.3) !important;
+            border-color: var(--error) !important;
         }
 
         .invalid-feedback {
-            color: var(--error-red);
-            font-size: 0.875rem;
+            color: var(--error);
+            font-size: 0.8rem;
             margin-top: 0.25rem;
         }
 
-        /* Loading Spinner */
+        /* Loading spinner */
         .spinner-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(10, 20, 40, 0.8);
-            display: flex;
             align-items: center;
             justify-content: center;
             z-index: 9999;
@@ -390,10 +603,10 @@
         }
 
         .spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid var(--ocean-light);
-            border-top-color: var(--glow-blue);
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--line-strong);
+            border-top-color: var(--text-strong);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -402,31 +615,54 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Auto-save indicator */
-        .auto-save-indicator {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(30, 58, 95, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--ocean-light);
-            border-radius: 25px;
-            padding: 8px 16px;
-            color: var(--silver-bright);
-            font-size: 0.875rem;
-            display: none;
-            align-items: center;
-            gap: 8px;
+        /* Modal */
+        .modal-content {
+            background: #10223d;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            color: var(--text);
         }
 
-        .auto-save-indicator.saving {
-            display: flex;
-            border-color: var(--warning-yellow);
+        .modal-header,
+        .modal-footer {
+            border-color: var(--line);
         }
 
-        .auto-save-indicator.saved {
-            display: flex;
-            border-color: var(--success-green);
+        .modal-title {
+            color: var(--text-strong);
+            font-size: 1.05rem;
+        }
+
+        .field-hint {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .save-note {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 767.98px) {
+            .title { font-size: 1.35rem; }
+            .header { padding: 1.5rem 0 1.25rem; }
+            .glass-panel { padding: 1rem !important; }
+        }
+
+        @media (max-width: 575.98px) {
+            .list-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+            .list-preview, .list-tags { display: none; }
+            .seg-btn { padding: 0.55rem 0.65rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -436,33 +672,22 @@
         <div class="spinner"></div>
     </div>
 
-    <!-- Auto-save Indicator -->
-    <div class="auto-save-indicator" id="autoSaveIndicator">
-        <i class="bi bi-arrow-repeat spin" id="saveIcon"></i>
-        <span id="saveText">Saving...</span>
-    </div>
-
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
     <div class="header">
         <div class="container">
-            <div class="row align-items-center">
+            <div class="row align-items-center g-3">
                 <div class="col-md-8">
-                    <h1 class="title mb-0">
-                        <i class="bi bi-lightning-charge-fill me-3"></i>
-                        Prompt Library
-                    </h1>
-                    <p class="mb-0 mt-2" style="color: var(--silver-accent); font-size: 1.1rem;">
-                        Espanso Configuration Manager
-                    </p>
+                    <h1 class="title mb-0">Espanso Configuration Manager</h1>
+                    <p class="subtitle mb-0">Load a match file. Search, read and edit your snippets.</p>
                 </div>
-                <div class="col-md-4 text-end">
+                <div class="col-md-4 text-md-end">
                     <div class="file-input-wrapper">
                         <input type="file" id="yamlFile" accept=".yml,.yaml" />
                         <label for="yamlFile" class="file-input-label">
                             <i class="bi bi-upload"></i>
-                            Load YAML File
+                            Load YAML file
                         </label>
                     </div>
                 </div>
@@ -471,83 +696,93 @@
     </div>
 
     <div class="container mt-4">
-        <div class="row mb-4">
-            <div class="col-md-6">
-                <input type="text" 
-                       id="searchBox" 
-                       class="form-control search-box" 
-                       placeholder="🔍 Search prompts by trigger, content, or description...">
-            </div>
-            <div class="col-md-3">
-                <button id="viewToggle" class="btn btn-futuristic w-100">
-                    <i class="bi bi-grid-3x3-gap-fill me-2"></i>
-                    <span id="viewToggleText">Grid View</span>
+        <div class="controls-bar mb-4">
+            <input type="text"
+                   id="searchBox"
+                   class="form-control search-box"
+                   placeholder="Search triggers and content"
+                   aria-label="Search triggers and content">
+            <div class="seg" role="group" aria-label="View">
+                <button type="button" class="seg-btn" data-view="cards" aria-pressed="true">
+                    <i class="bi bi-card-text"></i>Cards
+                </button>
+                <button type="button" class="seg-btn" data-view="grid" aria-pressed="false">
+                    <i class="bi bi-grid-3x3-gap"></i>Grid
+                </button>
+                <button type="button" class="seg-btn" data-view="list" aria-pressed="false">
+                    <i class="bi bi-list-ul"></i>List
                 </button>
             </div>
-            <div class="col-md-3">
-                <div class="stats-card">
-                    <div class="stats-number" id="promptCount">0</div>
-                    <small style="color: var(--silver-primary);">Total Prompts</small>
-                </div>
+            <button type="button" id="toolbeltToggle" class="btn-plain" aria-pressed="false">
+                <i class="bi bi-star"></i>Toolbelt
+            </button>
+            <div class="stats-card">
+                <span class="stats-label" id="countLabel">Snippets</span>
+                <span class="stats-number" id="promptCount">0</span>
             </div>
         </div>
 
         <div class="glass-panel p-4 scrollbar" style="max-height: 70vh; overflow-y: auto;">
-            <div id="promptContainer" class="list-view">
+            <div id="promptContainer" class="cards-view">
                 <div class="empty-state">
                     <i class="bi bi-file-earmark-code"></i>
-                    <h3>No Prompts Loaded</h3>
-                    <p>Upload your YAML file to view and manage your espanso prompts</p>
+                    <h3>No snippets loaded</h3>
+                    <p>Load your Espanso match file, for example base.yml.</p>
                 </div>
             </div>
         </div>
 
-        <div class="text-center mt-4">
-            <button id="validateBtn" class="btn btn-futuristic me-3" style="display: none;">
-                <i class="bi bi-check-circle me-2"></i>Validate YAML
-            </button>
-            <button id="exportBtn" class="btn btn-futuristic me-3" style="display: none;">
-                <i class="bi bi-download me-2"></i>Save to File
-            </button>
-            <button id="addPromptBtn" class="btn btn-futuristic" style="display: none;">
-                <i class="bi bi-plus-circle me-2"></i>Add New Prompt
-            </button>
+        <div class="text-center mt-4 mb-5">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button id="validateBtn" class="btn-plain" style="display: none;">
+                    <i class="bi bi-check2"></i>Validate YAML
+                </button>
+                <button id="exportBtn" class="btn-plain" style="display: none;">
+                    <i class="bi bi-download"></i>Save to file
+                </button>
+                <button id="addPromptBtn" class="btn-plain" style="display: none;">
+                    <i class="bi bi-plus"></i>Add snippet
+                </button>
+            </div>
+            <p class="save-note" id="saveNote" style="display: none;">
+                Save to file downloads a rewritten copy. Comments in the YAML are not kept.
+            </p>
         </div>
     </div>
 
     <!-- Add/Edit Prompt Modal -->
     <div class="modal fade" id="promptModal" tabindex="-1">
         <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--ocean-secondary); border: 1px solid var(--ocean-light);">
-                <div class="modal-header" style="border-bottom: 1px solid var(--ocean-light);">
-                    <h5 class="modal-title" style="color: var(--silver-bright);">
-                        <i class="bi bi-lightning-charge me-2"></i>
-                        <span id="modalTitle">Add New Prompt</span>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <span id="modalTitle">Add snippet</span>
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form id="promptForm">
                         <div class="mb-3">
-                            <label class="form-label" style="color: var(--silver-accent);">Trigger <span class="text-danger">*</span></label>
+                            <label class="form-label" for="triggerInput" id="triggerLabel">Trigger *</label>
                             <input type="text" class="form-control search-box" id="triggerInput" placeholder=":example" required>
-                            <div class="invalid-feedback">Trigger is required and must start with a special character (: ; /)</div>
+                            <div class="invalid-feedback">Trigger is required</div>
+                            <small class="field-hint" id="triggerHint">Several triggers: separate them with commas.</small>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" style="color: var(--silver-accent);">Replace Content <span class="text-danger">*</span></label>
-                            <textarea class="form-control search-box" id="replaceInput" rows="8" placeholder="Your prompt content here..." required></textarea>
+                            <label class="form-label" for="replaceInput">Replace content *</label>
+                            <textarea class="form-control search-box" id="replaceInput" rows="14" placeholder="Your snippet content" required></textarea>
                             <div class="invalid-feedback">Replace content is required</div>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" style="color: var(--silver-accent);">Variables (Optional)</label>
-                            <textarea class="form-control search-box" id="varsInput" rows="3" placeholder="YAML format for variables (advanced)"></textarea>
-                            <small class="text-muted" style="color: #fff !important;">For dynamic content like dates, clipboard, etc.</small>
+                            <label class="form-label" for="varsInput">Variables (optional)</label>
+                            <textarea class="form-control search-box" id="varsInput" rows="3" placeholder="YAML list of variables (advanced)"></textarea>
+                            <small class="field-hint">For dynamic content such as dates, clipboard or shell output.</small>
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer" style="border-top: 1px solid var(--ocean-light);">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-futuristic" id="savePromptBtn">Save Prompt</button>
+                <div class="modal-footer">
+                    <button type="button" class="btn-plain" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-plain" id="savePromptBtn">Save snippet</button>
                 </div>
             </div>
         </div>
@@ -559,10 +794,42 @@
         // Global variables
         let prompts = [];
         let currentEditIndex = -1;
-        let isGridView = false;
+        // View and toolbelt live in this browser only, never in the YAML
+        const STORE = 'espanso-config-manager:';
+        const TOOLBELT_SIZE = 8;
+        const VIEWS = ['cards', 'grid', 'list'];
+
+        function storeGet(key, fallback) {
+            try {
+                const raw = localStorage.getItem(STORE + key);
+                return raw === null ? fallback : JSON.parse(raw);
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function storeSet(key, value) {
+            try {
+                localStorage.setItem(STORE + key, JSON.stringify(value));
+            } catch (err) {
+                console.warn('Could not save to browser storage:', err);
+            }
+        }
+
+        let currentView = VIEWS.includes(storeGet('view', 'cards')) ? storeGet('view', 'cards') : 'cards';
+        let toolbeltOn = storeGet('toolbelt-open', false) === true;
+        let toolbelt = (() => {
+            const saved = storeGet('toolbelt', []);
+            return Array.isArray(saved)
+                ? saved.filter(k => typeof k === 'string' && k).slice(0, TOOLBELT_SIZE)
+                : [];
+        })();
         let originalYamlContent = '';
         let currentFileName = 'base.yml';
         let hasUnsavedChanges = false;
+
+        // Keys that hold the expansion. Espanso accepts more than "replace".
+        const REPLACEMENT_KEYS = ['replace', 'form', 'image_path', 'markdown', 'html'];
 
         // DOM elements
         const promptContainer = document.getElementById('promptContainer');
@@ -572,46 +839,83 @@
         const validateBtn = document.getElementById('validateBtn');
         const exportBtn = document.getElementById('exportBtn');
         const addPromptBtn = document.getElementById('addPromptBtn');
-        const viewToggle = document.getElementById('viewToggle');
-        const viewToggleText = document.getElementById('viewToggleText');
+        const saveNote = document.getElementById('saveNote');
+        const viewButtons = document.querySelectorAll('.seg-btn[data-view]');
+        const toolbeltToggle = document.getElementById('toolbeltToggle');
+        const countLabel = document.getElementById('countLabel');
         const promptModal = new bootstrap.Modal(document.getElementById('promptModal'));
         const modalTitle = document.getElementById('modalTitle');
+        const triggerLabelEl = document.getElementById('triggerLabel');
+        const triggerHint = document.getElementById('triggerHint');
         const triggerInput = document.getElementById('triggerInput');
         const replaceInput = document.getElementById('replaceInput');
         const varsInput = document.getElementById('varsInput');
         const savePromptBtn = document.getElementById('savePromptBtn');
         const loadingSpinner = document.getElementById('loadingSpinner');
         const toastContainer = document.getElementById('toastContainer');
-        const autoSaveIndicator = document.getElementById('autoSaveIndicator');
-        const saveIcon = document.getElementById('saveIcon');
-        const saveText = document.getElementById('saveText');
+
+        // All triggers of a match: "triggers" list, or the single "trigger"
+        function getTriggers(match) {
+            if (!match || typeof match !== 'object') return [];
+            if (Array.isArray(match.triggers)) {
+                return match.triggers.filter(t => t !== null && t !== undefined && t !== '').map(String);
+            }
+            if (match.trigger !== null && match.trigger !== undefined && match.trigger !== '') {
+                return [String(match.trigger)];
+            }
+            return [];
+        }
+
+        // What to show for a match: its triggers, or its regex
+        function triggerLabel(match) {
+            const triggers = getTriggers(match);
+            if (triggers.length) return triggers.join(', ');
+            if (match && match.regex) return `regex: ${match.regex}`;
+            return 'No trigger';
+        }
+
+        function isRegexMatch(match) {
+            return !!(match && match.regex) && getTriggers(match).length === 0;
+        }
+
+        function hasReplacement(match) {
+            return REPLACEMENT_KEYS.some(key => match[key] !== undefined && match[key] !== null);
+        }
+
+        function replaceText(match) {
+            const value = match && match.replace;
+            if (value === undefined || value === null) return '';
+            return typeof value === 'string' ? value : String(value);
+        }
 
         // Toast notification system
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
             toast.className = `custom-toast toast-${type}`;
-            
+
             const icon = {
-                'success': 'check-circle-fill',
-                'error': 'exclamation-triangle-fill',
-                'warning': 'exclamation-circle-fill',
-                'info': 'info-circle-fill'
+                'success': 'check-circle',
+                'error': 'exclamation-triangle',
+                'warning': 'exclamation-circle',
+                'info': 'info-circle'
             }[type];
 
             toast.innerHTML = `
                 <div class="d-flex align-items-center">
-                    <i class="bi bi-${icon} me-3" style="font-size: 1.5rem;"></i>
-                    <div class="flex-grow-1">${message}</div>
-                    <button type="button" class="btn-close btn-close-white ms-3" onclick="this.parentElement.parentElement.remove()"></button>
+                    <i class="bi bi-${icon} me-3" style="font-size: 1.1rem;"></i>
+                    <div class="flex-grow-1"></div>
+                    <button type="button" class="btn-close btn-close-white ms-3" aria-label="Close"></button>
                 </div>
             `;
-            
+            toast.querySelector('.flex-grow-1').textContent = message;
+            toast.querySelector('.btn-close').addEventListener('click', () => toast.remove());
+
             toastContainer.appendChild(toast);
-            
+
             // Auto-remove after 5 seconds
             setTimeout(() => {
-                toast.style.animation = 'slideIn 0.3s ease-out reverse';
-                setTimeout(() => toast.remove(), 300);
+                toast.style.animation = 'slideIn 0.2s ease-out reverse';
+                setTimeout(() => toast.remove(), 200);
             }, 5000);
         }
 
@@ -620,139 +924,150 @@
             loadingSpinner.style.display = show ? 'flex' : 'none';
         }
 
-        // Validate trigger format
-        function validateTrigger(trigger) {
+        // Validate one trigger typed in the modal.
+        // The ": ; /" prefix is only required for new snippets.
+        function validateTrigger(trigger, { requirePrefix = false } = {}) {
             if (!trigger || trigger.trim() === '') {
                 return { valid: false, message: 'Trigger cannot be empty' };
             }
-            
-            // Check if trigger starts with special character
-            const validPrefixes = [':', ';', '/'];
-            const hasValidPrefix = validPrefixes.some(prefix => trigger.startsWith(prefix));
-            
-            if (!hasValidPrefix) {
-                return { valid: false, message: 'Trigger must start with : ; or /' };
+
+            if (requirePrefix) {
+                const validPrefixes = [':', ';', '/'];
+                if (!validPrefixes.some(prefix => trigger.startsWith(prefix))) {
+                    return { valid: false, message: 'A new trigger must start with : ; or /' };
+                }
             }
-            
-            // Check for spaces in trigger
-            if (trigger.includes(' ')) {
+
+            if (/\s/.test(trigger)) {
                 return { valid: false, message: 'Trigger cannot contain spaces' };
             }
-            
-            // Check for duplicate triggers
-            const isDuplicate = prompts.some((prompt, index) => 
-                prompt.trigger === trigger && index !== currentEditIndex
+
+            const isDuplicate = prompts.some((prompt, index) =>
+                index !== currentEditIndex && getTriggers(prompt).includes(trigger)
             );
-            
+
             if (isDuplicate) {
-                return { valid: false, message: 'This trigger already exists' };
+                return { valid: false, message: `Trigger ${trigger} already exists` };
             }
-            
+
             return { valid: true };
         }
 
-        // Validate YAML content
+        // Validate a whole Espanso match file.
+        // Blocks only on structure Espanso itself would reject; duplicates are a warning.
         function validateYamlContent(content) {
             try {
                 const parsed = jsyaml.load(content);
-                
+
                 if (!parsed || typeof parsed !== 'object') {
                     throw new Error('Invalid YAML structure');
                 }
-                
+
                 if (!parsed.matches) {
-                    throw new Error('YAML must contain a "matches" array');
+                    throw new Error('YAML must contain a "matches" list');
                 }
-                
+
                 if (!Array.isArray(parsed.matches)) {
-                    throw new Error('"matches" must be an array');
+                    throw new Error('"matches" must be a list');
                 }
-                
-                // Validate each match
+
+                const seen = new Map();
+                const warnings = [];
+
                 parsed.matches.forEach((match, index) => {
-                    if (!match.trigger && !match.regex) {
-                        throw new Error(`Match at index ${index} must have "trigger" or "regex" field`);
+                    if (!match || typeof match !== 'object') {
+                        throw new Error(`Match at index ${index} is not a mapping`);
                     }
-                    
-                    if (!match.replace) {
-                        throw new Error(`Match at index ${index} must have "replace" field`);
+
+                    const triggers = getTriggers(match);
+                    if (triggers.length === 0 && !match.regex) {
+                        throw new Error(`Match at index ${index} needs "trigger", "triggers" or "regex"`);
                     }
-                    
-                    if (match.trigger) {
-                        const validation = validateTrigger(match.trigger);
-                        if (!validation.valid) {
-                            throw new Error(`Match at index ${index}: ${validation.message}`);
+
+                    if (!hasReplacement(match)) {
+                        throw new Error(`Match at index ${index} (${triggerLabel(match)}) needs "replace"`);
+                    }
+
+                    triggers.forEach(trigger => {
+                        if (seen.has(trigger)) {
+                            warnings.push(`${trigger} appears at index ${seen.get(trigger)} and ${index}`);
+                        } else {
+                            seen.set(trigger, index);
                         }
-                    }
+                    });
                 });
-                
-                return { valid: true, data: parsed };
+
+                return { valid: true, data: parsed, warnings };
             } catch (error) {
                 return { valid: false, error: error.message };
             }
         }
 
-        // File upload handler with enhanced error handling
-        yamlFile.addEventListener('change', async function(e) {
+        function showLoadedControls() {
+            validateBtn.style.display = 'inline-flex';
+            exportBtn.style.display = 'inline-flex';
+            addPromptBtn.style.display = 'inline-flex';
+            saveNote.style.display = 'block';
+        }
+
+        // File upload handler
+        yamlFile.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
-            
-            // Check file size (limit to 10MB)
+
             if (file.size > 10 * 1024 * 1024) {
-                showToast('File is too large. Maximum size is 10MB.', 'error');
+                showToast('File is too large. Maximum size is 10 MB.', 'error');
                 e.target.value = '';
                 return;
             }
-            
-            // Check file extension
+
             const validExtensions = ['.yml', '.yaml'];
             const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
             if (!validExtensions.includes(fileExtension)) {
-                showToast('Invalid file type. Please upload a .yml or .yaml file.', 'error');
+                showToast('Invalid file type. Load a .yml or .yaml file.', 'error');
                 e.target.value = '';
                 return;
             }
-            
+
             setLoading(true);
-            currentFileName = file.name;
-            
+
             const reader = new FileReader();
-            
-            reader.onload = function(e) {
+
+            reader.onload = function(ev) {
                 try {
-                    originalYamlContent = e.target.result;
-                    const validation = validateYamlContent(originalYamlContent);
-                    
+                    const content = ev.target.result;
+                    const validation = validateYamlContent(content);
+
                     if (!validation.valid) {
-                        showToast(`YAML validation failed: ${validation.error}`, 'error');
-                        setLoading(false);
+                        showToast(`YAML check failed: ${validation.error}`, 'error');
                         return;
                     }
-                    
+
+                    originalYamlContent = content;
+                    currentFileName = file.name;
                     prompts = validation.data.matches;
                     hasUnsavedChanges = false;
                     renderPrompts();
-                    
-                    // Show action buttons
-                    validateBtn.style.display = 'inline-block';
-                    exportBtn.style.display = 'inline-block';
-                    addPromptBtn.style.display = 'inline-block';
-                    
-                    showToast(`Successfully loaded ${prompts.length} prompts from ${currentFileName}`, 'success');
-                    
+                    showLoadedControls();
+
+                    showToast(`Loaded ${prompts.length} snippets from ${currentFileName}`, 'success');
+                    if (validation.warnings.length) {
+                        showToast(`Duplicate triggers: ${validation.warnings.join('; ')}`, 'warning');
+                    }
                 } catch (error) {
                     console.error('Error parsing YAML:', error);
                     showToast(`Error parsing YAML file: ${error.message}`, 'error');
                 } finally {
                     setLoading(false);
+                    e.target.value = '';
                 }
             };
-            
+
             reader.onerror = function() {
-                showToast('Error reading file. Please try again.', 'error');
+                showToast('Error reading file. Try again.', 'error');
                 setLoading(false);
             };
-            
+
             reader.readAsText(file);
         });
 
@@ -760,42 +1075,40 @@
         validateBtn.addEventListener('click', function() {
             const yamlContent = generateYamlContent();
             const validation = validateYamlContent(yamlContent);
-            
+
             if (validation.valid) {
-                showToast('YAML validation passed! All prompts are valid.', 'success');
+                showToast('YAML check passed. All snippets are valid.', 'success');
+                if (validation.warnings.length) {
+                    showToast(`Duplicate triggers: ${validation.warnings.join('; ')}`, 'warning');
+                }
             } else {
-                showToast(`Validation failed: ${validation.error}`, 'error');
+                showToast(`YAML check failed: ${validation.error}`, 'error');
             }
         });
 
         // Generate YAML content from current prompts
         function generateYamlContent() {
             try {
-                // Preserve other YAML properties if they exist
-                let yamlData = { matches: prompts };
-                
+                // Keep the other top-level keys of the original file
+                let yamlData = {};
+
                 if (originalYamlContent) {
                     try {
                         const originalData = jsyaml.load(originalYamlContent);
-                        // Preserve other top-level properties
                         Object.keys(originalData).forEach(key => {
-                            if (key !== 'matches') {
-                                yamlData[key] = originalData[key];
-                            }
+                            yamlData[key] = key === 'matches' ? prompts : originalData[key];
                         });
-                    } catch (e) {
-                        console.warn('Could not preserve original YAML structure:', e);
+                    } catch (err) {
+                        console.warn('Could not keep original YAML structure:', err);
                     }
                 }
-                
+                yamlData.matches = prompts;
+
                 return jsyaml.dump(yamlData, {
                     indent: 2,
                     lineWidth: -1,
                     quotingType: '"',
-                    forceQuotes: false,
-                    styles: {
-                        '!!str': 'literal'
-                    }
+                    forceQuotes: false
                 });
             } catch (error) {
                 console.error('Error generating YAML:', error);
@@ -804,16 +1117,16 @@
             }
         }
 
-        // Export YAML with error handling
+        // Export YAML
         exportBtn.addEventListener('click', function() {
             try {
                 const yamlContent = generateYamlContent();
-                
+
                 if (!yamlContent) {
                     showToast('Failed to generate YAML content', 'error');
                     return;
                 }
-                
+
                 const blob = new Blob([yamlContent], { type: 'text/yaml;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -823,48 +1136,197 @@
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                
-                showToast(`Exported ${prompts.length} prompts to ${a.download}`, 'success');
+
+                hasUnsavedChanges = false;
+                showToast(`Saved ${prompts.length} snippets to ${a.download}. Comments are not kept.`, 'success');
             } catch (error) {
                 console.error('Export error:', error);
-                showToast('Failed to export YAML file', 'error');
+                showToast('Failed to save YAML file', 'error');
             }
         });
 
-        // Save to file (simulated - in a real app, this would save to disk)
-        // Removed the saveBtn.addEventListener('click', async function() { ... });
-
-        // Search functionality with debouncing
+        // Search with debouncing
         let searchTimeout;
         searchBox.addEventListener('input', function() {
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
-                renderPrompts(this.value.toLowerCase());
+                // Searching leaves the toolbelt and shows results in the chosen view
+                if (toolbeltOn && searchBox.value.trim()) {
+                    setToolbeltOn(false);
+                }
+                renderPrompts();
             }, 300);
         });
 
-        // View toggle
-        viewToggle.addEventListener('click', function() {
-            isGridView = !isGridView;
-            promptContainer.className = isGridView ? 'grid-view' : 'list-view';
-            viewToggleText.innerHTML = isGridView ? 
-                '<i class="bi bi-list-ul me-2"></i>List View' : 
-                '<i class="bi bi-grid-3x3-gap-fill me-2"></i>Grid View';
+        // View switch: Cards | Grid | List
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                currentView = this.dataset.view;
+                storeSet('view', currentView);
+                setToolbeltOn(false);
+                renderPrompts();
+            });
+        });
+
+        toolbeltToggle.addEventListener('click', function() {
+            setToolbeltOn(!toolbeltOn);
             renderPrompts();
         });
+
+        function setToolbeltOn(on) {
+            toolbeltOn = on;
+            storeSet('toolbelt-open', on);
+        }
+
+        function updateViewControls() {
+            viewButtons.forEach(button => {
+                button.setAttribute('aria-pressed', String(!toolbeltOn && button.dataset.view === currentView));
+            });
+            toolbeltToggle.setAttribute('aria-pressed', String(toolbeltOn));
+            toolbeltToggle.querySelector('i').className = toolbeltOn ? 'bi bi-star-fill' : 'bi bi-star';
+        }
+
+        // ---- Toolbelt: up to 8 favourites, ranked, stored by trigger ----
+
+        // The key that identifies a match in the toolbelt
+        function matchKey(match) {
+            const triggers = getTriggers(match);
+            if (triggers.length) return triggers[0];
+            return match && match.regex ? `regex:${match.regex}` : '';
+        }
+
+        // A key still finds its match when triggers are reordered or added
+        function keyMatches(match, key) {
+            if (!match || !key) return false;
+            if (getTriggers(match).includes(key)) return true;
+            return !!match.regex && key === `regex:${match.regex}`;
+        }
+
+        function findByKey(key) {
+            return key ? prompts.findIndex(p => keyMatches(p, key)) : -1;
+        }
+
+        function toolbeltSlotOf(index) {
+            return toolbelt.findIndex(k => keyMatches(prompts[index], k));
+        }
+
+        function saveToolbelt() {
+            storeSet('toolbelt', toolbelt);
+        }
+
+        function toggleStar(index) {
+            if (index < 0 || index >= prompts.length) return;
+            const slot = toolbeltSlotOf(index);
+            if (slot >= 0) {
+                toolbelt.splice(slot, 1);
+                showToast(`Removed ${triggerLabel(prompts[index])} from the toolbelt`, 'info');
+            } else if (toolbelt.length >= TOOLBELT_SIZE) {
+                showToast('The toolbelt is full (8). Remove one first.', 'warning');
+                return;
+            } else {
+                const key = matchKey(prompts[index]);
+                if (!key) return;
+                toolbelt.push(key);
+                showToast(`Added ${triggerLabel(prompts[index])} to toolbelt slot ${toolbelt.length}`, 'success');
+            }
+            saveToolbelt();
+            renderPrompts();
+        }
+
+        function removeSlot(slot) {
+            if (slot < 0 || slot >= toolbelt.length) return;
+            toolbelt.splice(slot, 1);
+            saveToolbelt();
+            renderPrompts();
+        }
+
+        function moveSlotTo(from, to) {
+            if (from < 0 || from >= toolbelt.length) return;
+            to = Math.max(0, Math.min(to, toolbelt.length - 1));
+            if (from === to) return;
+            const [key] = toolbelt.splice(from, 1);
+            toolbelt.splice(to, 0, key);
+            saveToolbelt();
+            renderPrompts();
+        }
+
+        // Drag and drop between slots; the arrows do the same without a mouse
+        let dragSlot = -1;
+
+        function beltDragStart(event, slot) {
+            dragSlot = slot;
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', String(slot));
+            const card = event.target.closest('.belt-slot');
+            if (card) {
+                event.dataTransfer.setDragImage(card, 24, 24);
+                card.classList.add('dragging');
+            }
+        }
+
+        function beltDragOver(event) {
+            if (dragSlot < 0) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            event.currentTarget.classList.add('drop-target');
+        }
+
+        function beltDragLeave(event) {
+            event.currentTarget.classList.remove('drop-target');
+        }
+
+        function beltDrop(event, slot) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('drop-target');
+            if (dragSlot < 0) return;
+            const from = dragSlot;
+            dragSlot = -1;
+            moveSlotTo(from, slot);
+        }
+
+        function beltDragEnd() {
+            if (dragSlot >= 0) {
+                dragSlot = -1;
+                renderPrompts();
+            }
+        }
+
+        // Set up the trigger field for a regex match, a normal match, or a new one
+        function setTriggerField(match) {
+            if (isRegexMatch(match)) {
+                triggerLabelEl.textContent = 'Regex (read-only)';
+                triggerHint.textContent = 'Edit regex matches in the YAML file.';
+                triggerInput.value = String(match.regex);
+                triggerInput.disabled = true;
+            } else {
+                triggerLabelEl.textContent = 'Trigger *';
+                triggerHint.textContent = match
+                    ? 'Several triggers: separate them with commas.'
+                    : 'Start with : ; or /. Several triggers: separate them with commas.';
+                triggerInput.value = match ? getTriggers(match).join(', ') : '';
+                triggerInput.disabled = false;
+            }
+        }
+
+        function setReplaceField(match) {
+            const usesReplace = !match || match.replace !== undefined;
+            replaceInput.disabled = !usesReplace;
+            replaceInput.value = usesReplace
+                ? replaceText(match)
+                : 'This match uses form, image or another expansion type. Edit it in the YAML file.';
+        }
 
         // Add new prompt
         addPromptBtn.addEventListener('click', function() {
             currentEditIndex = -1;
-            modalTitle.textContent = 'Add New Prompt';
-            triggerInput.value = '';
-            replaceInput.value = '';
+            modalTitle.textContent = 'Add snippet';
+            setTriggerField(null);
+            setReplaceField(null);
             varsInput.value = '';
             clearValidation();
             promptModal.show();
         });
 
-        // Clear validation states
         function clearValidation() {
             triggerInput.classList.remove('is-invalid');
             replaceInput.classList.remove('is-invalid');
@@ -873,159 +1335,424 @@
         // Save prompt with validation
         savePromptBtn.addEventListener('click', function() {
             clearValidation();
-            
-            const trigger = triggerInput.value.trim();
-            const replace = replaceInput.value.trim();
+
+            const isNew = currentEditIndex < 0;
+            const original = isNew ? {} : prompts[currentEditIndex];
+            const isRegex = !isNew && isRegexMatch(original);
+            const usesReplace = isNew || original.replace !== undefined;
+
+            // Keep replace exactly as typed: leading blank lines are part of some snippets
+            const replace = replaceInput.value;
             const vars = varsInput.value.trim();
-            
+
             let hasErrors = false;
-            
-            // Validate trigger
-            const triggerValidation = validateTrigger(trigger);
-            if (!triggerValidation.valid) {
-                triggerInput.classList.add('is-invalid');
-                triggerInput.nextElementSibling.textContent = triggerValidation.message;
-                hasErrors = true;
+            let triggers = [];
+
+            if (!isRegex) {
+                triggers = triggerInput.value.split(',').map(t => t.trim()).filter(Boolean);
+                let message = '';
+
+                if (triggers.length === 0) {
+                    message = 'Trigger is required';
+                } else if (new Set(triggers).size !== triggers.length) {
+                    message = 'The same trigger is listed twice';
+                } else {
+                    for (const trigger of triggers) {
+                        const result = validateTrigger(trigger, { requirePrefix: isNew });
+                        if (!result.valid) {
+                            message = result.message;
+                            break;
+                        }
+                    }
+                }
+
+                if (message) {
+                    triggerInput.classList.add('is-invalid');
+                    triggerInput.nextElementSibling.textContent = message;
+                    hasErrors = true;
+                }
             }
-            
-            // Validate replace content
-            if (!replace) {
+
+            if (usesReplace && !replace.trim()) {
                 replaceInput.classList.add('is-invalid');
                 hasErrors = true;
             }
-            
+
             if (hasErrors) {
-                showToast('Please fix the validation errors', 'error');
+                showToast('Fix the marked fields first', 'error');
                 return;
             }
-            
-            // Validate vars if provided
+
+            let parsedVars = null;
             if (vars) {
                 try {
-                    const parsedVars = jsyaml.load(vars);
+                    parsedVars = jsyaml.load(vars);
                     if (!Array.isArray(parsedVars)) {
-                        throw new Error('Variables must be an array');
+                        throw new Error('Variables must be a list');
                     }
                 } catch (error) {
-                    showToast(`Invalid variables format: ${error.message}`, 'error');
+                    showToast(`Invalid variables: ${error.message}`, 'error');
                     return;
                 }
             }
-            
+
             try {
-                const promptData = { trigger, replace };
-                
-                // Add vars if provided
-                if (vars) {
-                    promptData.vars = jsyaml.load(vars);
+                // Rebuild in a stable key order and keep every other field (word, right_word, regex, label...)
+                const promptData = {};
+                if (!isRegex) {
+                    if (triggers.length === 1) {
+                        promptData.trigger = triggers[0];
+                    } else {
+                        promptData.triggers = triggers;
+                    }
                 }
-                
-                if (currentEditIndex >= 0) {
-                    prompts[currentEditIndex] = promptData;
-                    showToast('Prompt updated successfully', 'success');
-                } else {
+                Object.keys(original).forEach(key => {
+                    if (!['trigger', 'triggers', 'replace', 'vars'].includes(key)) {
+                        promptData[key] = original[key];
+                    }
+                });
+                if (usesReplace) {
+                    promptData.replace = replace;
+                }
+                if (parsedVars) {
+                    promptData.vars = parsedVars;
+                }
+
+                if (isNew) {
                     prompts.push(promptData);
-                    showToast('New prompt added successfully', 'success');
+                    showToast('Snippet added', 'success');
+                } else {
+                    // A starred snippet stays in its slot when its trigger changes
+                    const beltSlot = toolbeltSlotOf(currentEditIndex);
+                    prompts[currentEditIndex] = promptData;
+                    if (beltSlot >= 0 && !keyMatches(promptData, toolbelt[beltSlot])) {
+                        toolbelt[beltSlot] = matchKey(promptData);
+                        saveToolbelt();
+                    }
+                    showToast('Snippet updated', 'success');
                 }
-                
+
                 hasUnsavedChanges = true;
                 renderPrompts();
                 promptModal.hide();
-                
             } catch (error) {
                 console.error('Error saving prompt:', error);
-                showToast('Failed to save prompt', 'error');
+                showToast('Failed to save snippet', 'error');
             }
         });
 
-        // Render prompts with error handling
-        function renderPrompts(searchTerm = '') {
-            try {
-                let filteredPrompts = prompts;
-                
-                if (searchTerm) {
-                    filteredPrompts = prompts.filter(prompt => 
-                        (prompt.trigger && prompt.trigger.toLowerCase().includes(searchTerm)) ||
-                        (prompt.replace && prompt.replace.toLowerCase().includes(searchTerm))
-                    );
+        function matchesSearch(prompt, term) {
+            const haystack = [
+                ...getTriggers(prompt),
+                prompt.regex ? String(prompt.regex) : '',
+                replaceText(prompt)
+            ].join('\n').toLowerCase();
+            return haystack.includes(term);
+        }
+
+        function tagsFor(prompt) {
+            const tags = [];
+            if (isRegexMatch(prompt)) tags.push('regex');
+            if (prompt.word) tags.push('word');
+            if (prompt.left_word) tags.push('left_word');
+            if (prompt.right_word) tags.push('right_word');
+            if (Array.isArray(prompt.vars) && prompt.vars.length) tags.push('vars');
+            return tags.map(t => `<span class="tag">${t}</span>`).join('');
+        }
+
+        // Full text shown in cards and toolbelt slots
+        function contentFor(prompt) {
+            return isRegexMatch(prompt) || prompt.replace !== undefined
+                ? replaceText(prompt)
+                : '(form, image or other expansion: see the YAML file)';
+        }
+
+        // First non-empty line, for the compact list
+        function firstLine(prompt) {
+            const line = contentFor(prompt).split('\n').find(l => l.trim());
+            return line ? line.trim() : '';
+        }
+
+        function starButton(index, extraClass = '') {
+            const slot = toolbeltSlotOf(index);
+            const on = slot >= 0;
+            const title = on ? `In toolbelt slot ${slot + 1}. Click to remove.` : 'Add to toolbelt';
+            return `
+                <button type="button" class="star-btn ${on ? 'on' : ''} ${extraClass}" aria-pressed="${on}"
+                        title="${title}" aria-label="${title}"
+                        onclick="event.stopPropagation(); toggleStar(${index})">
+                    <i class="bi ${on ? 'bi-star-fill' : 'bi-star'}"></i>
+                </button>`;
+        }
+
+        function cardActions(index) {
+            return `
+                <div class="d-flex gap-2 flex-shrink-0 align-items-center">
+                    ${starButton(index)}
+                    <button class="btn-plain btn-icon" onclick="copyPrompt(${index})" title="Copy content" aria-label="Copy content">
+                        <i class="bi bi-clipboard"></i>
+                    </button>
+                    <button class="btn-plain btn-icon" onclick="editPrompt(${index})" title="Edit" aria-label="Edit">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn-plain btn-icon" onclick="duplicatePrompt(${index})" title="Duplicate" aria-label="Duplicate">
+                        <i class="bi bi-files"></i>
+                    </button>
+                    <button class="btn-plain btn-icon" onclick="deletePrompt(${index})" title="Delete" aria-label="Delete">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>`;
+        }
+
+        function foldedContent(prompt) {
+            return `
+                <div class="replace-content folded">${escapeHtml(contentFor(prompt))}</div>
+                <button type="button" class="fold-toggle" hidden onclick="toggleFold(this)">Show all</button>`;
+        }
+
+        // Offer "Show all" only where the text is actually cut off
+        function markFoldable() {
+            promptContainer.querySelectorAll('.replace-content.folded').forEach(box => {
+                if (box.scrollHeight > box.clientHeight + 2) {
+                    box.nextElementSibling.hidden = false;
                 }
-                
-                promptCount.textContent = filteredPrompts.length;
-                
-                if (filteredPrompts.length === 0) {
-                    promptContainer.innerHTML = `
-                        <div class="empty-state">
-                            <i class="bi bi-search"></i>
-                            <h3>${searchTerm ? 'No Matching Prompts' : 'No Prompts Found'}</h3>
-                            <p>${searchTerm ? 'Try adjusting your search terms' : 'Upload your YAML file to get started'}</p>
-                        </div>
-                    `;
+            });
+        }
+
+        function emptyState(icon, title, text) {
+            return `
+                <div class="empty-state">
+                    <i class="bi bi-${icon}"></i>
+                    <h3>${title}</h3>
+                    <p>${text}</p>
+                </div>`;
+        }
+
+        // Render the current view; the search box applies to Cards, Grid and List
+        function renderPrompts() {
+            try {
+                updateViewControls();
+
+                if (toolbeltOn) {
+                    renderToolbelt();
                     return;
                 }
-                
-                if (isGridView) {
-                    promptContainer.innerHTML = filteredPrompts.map((prompt, index) => {
-                        const originalIndex = prompts.indexOf(prompt);
+
+                countLabel.textContent = 'Snippets';
+                promptContainer.className = `${currentView}-view`;
+
+                const searchTerm = searchBox.value.trim().toLowerCase();
+                const filteredPrompts = searchTerm
+                    ? prompts.filter(prompt => matchesSearch(prompt, searchTerm))
+                    : prompts;
+
+                promptCount.textContent = searchTerm
+                    ? `${filteredPrompts.length}/${prompts.length}`
+                    : prompts.length;
+
+                if (filteredPrompts.length === 0) {
+                    promptContainer.className = '';
+                    promptContainer.innerHTML = searchTerm
+                        ? emptyState('search', 'No matching snippets', 'Try other search terms.')
+                        : emptyState('file-earmark-code', 'No snippets loaded', 'Load your Espanso match file, for example base.yml.');
+                    return;
+                }
+
+                if (currentView === 'grid') {
+                    promptContainer.innerHTML = filteredPrompts.map(prompt => {
+                        const i = prompts.indexOf(prompt);
                         return `
-                            <div class="trigger-chip fade-in" onclick="editPrompt(${originalIndex})">
-                                <div class="trigger-text">${escapeHtml(prompt.trigger || 'No trigger')}</div>
-                            </div>
-                        `;
+                            <div class="trigger-chip fade-in" role="button" tabindex="0"
+                                 onclick="editPrompt(${i})"
+                                 onkeydown="if (event.key === 'Enter' && event.target === this) editPrompt(${i})">
+                                ${starButton(i)}
+                                <div class="trigger-text">${escapeHtml(triggerLabel(prompt))}</div>
+                            </div>`;
+                    }).join('');
+                } else if (currentView === 'list') {
+                    promptContainer.innerHTML = filteredPrompts.map(prompt => {
+                        const i = prompts.indexOf(prompt);
+                        return `
+                            <div class="list-row fade-in" role="button" tabindex="0"
+                                 onclick="editPrompt(${i})"
+                                 onkeydown="if (event.key === 'Enter' && event.target === this) editPrompt(${i})">
+                                ${starButton(i)}
+                                <span class="list-trigger">${escapeHtml(triggerLabel(prompt))}</span>
+                                <span class="list-preview">${escapeHtml(firstLine(prompt))}</span>
+                                <span class="list-tags">${tagsFor(prompt)}</span>
+                                <button class="btn-plain btn-icon" title="Copy content" aria-label="Copy content"
+                                        onclick="event.stopPropagation(); copyPrompt(${i})">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>`;
                     }).join('');
                 } else {
-                    promptContainer.innerHTML = filteredPrompts.map((prompt, index) => {
-                        const originalIndex = prompts.indexOf(prompt);
-                        const replaceContent = prompt.replace || '';
-                        const isMultiline = typeof replaceContent === 'string' && replaceContent.includes('\n');
-                        const previewContent = isMultiline 
-                            ? replaceContent.split('\n').slice(0, 3).join('\n') + (replaceContent.split('\n').length > 3 ? '\n...' : '')
-                            : replaceContent;
-                        
-                        const hasVars = prompt.vars && prompt.vars.length > 0;
-                        
+                    promptContainer.innerHTML = filteredPrompts.map(prompt => {
+                        const i = prompts.indexOf(prompt);
                         return `
                             <div class="prompt-card fade-in">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                                     <div>
-                                        <div class="trigger-badge">${escapeHtml(prompt.trigger || 'No trigger')}</div>
-                                        ${hasVars ? '<span class="badge bg-info ms-2">Dynamic</span>' : ''}
+                                        <span class="trigger-badge">${escapeHtml(triggerLabel(prompt))}</span>
+                                        ${tagsFor(prompt)}
                                     </div>
-                                    <div>
-                                        <button class="btn btn-sm btn-outline-light me-2" onclick="editPrompt(${originalIndex})" title="Edit">
-                                            <i class="bi bi-pencil"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-outline-warning me-2" onclick="duplicatePrompt(${originalIndex})" title="Duplicate">
-                                            <i class="bi bi-files"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-outline-danger" onclick="deletePrompt(${originalIndex})" title="Delete">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </div>
+                                    ${cardActions(i)}
                                 </div>
-                                <div class="replace-content">${escapeHtml(previewContent)}</div>
-                                ${isMultiline ? `<small class="text-muted mt-2 d-block"><i class="bi bi-eye"></i> Click edit to view full content</small>` : ''}
-                            </div>
-                        `;
+                                ${foldedContent(prompt)}
+                            </div>`;
                     }).join('');
+                    markFoldable();
                 }
             } catch (error) {
                 console.error('Error rendering prompts:', error);
-                showToast('Error displaying prompts', 'error');
+                showToast('Error displaying snippets', 'error');
             }
+        }
+
+        // Toolbelt view: slots 1 to 8 in rank order
+        function renderToolbelt() {
+            promptContainer.className = 'belt-view';
+            countLabel.textContent = 'Toolbelt';
+            promptCount.textContent = `${toolbelt.length}/${TOOLBELT_SIZE}`;
+
+            if (!originalYamlContent) {
+                promptContainer.className = '';
+                promptContainer.innerHTML = emptyState('star', 'Toolbelt', 'Load your YAML file to see your toolbelt.');
+                return;
+            }
+
+            const dropAttrs = slot => `ondragover="beltDragOver(event)" ondragleave="beltDragLeave(event)" ondrop="beltDrop(event, ${slot})"`;
+            const last = toolbelt.length - 1;
+            const slots = [];
+
+            for (let slot = 0; slot < TOOLBELT_SIZE; slot++) {
+                const key = toolbelt[slot];
+
+                if (key === undefined) {
+                    slots.push(`
+                        <div class="belt-empty" ${dropAttrs(slot)}>
+                            <span class="slot-number">${slot + 1}</span>
+                            <span>Empty. Star a snippet in Cards, Grid or List to put it here.</span>
+                        </div>`);
+                    continue;
+                }
+
+                const i = findByKey(key);
+                const moveButtons = `
+                    <button class="btn-plain btn-icon" onclick="moveSlotTo(${slot}, ${slot - 1})" title="Move up" aria-label="Move up" ${slot === 0 ? 'disabled' : ''}>
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                    <button class="btn-plain btn-icon" onclick="moveSlotTo(${slot}, ${slot + 1})" title="Move down" aria-label="Move down" ${slot === last ? 'disabled' : ''}>
+                        <i class="bi bi-arrow-down"></i>
+                    </button>`;
+                const removeButton = `
+                    <button class="btn-plain btn-icon" onclick="removeSlot(${slot})" title="Remove from toolbelt" aria-label="Remove from toolbelt">
+                        <i class="bi bi-x-lg"></i>
+                    </button>`;
+                const handle = `
+                    <span class="drag-handle" draggable="true" title="Drag to rank"
+                          ondragstart="beltDragStart(event, ${slot})" ondragend="beltDragEnd()">
+                        <i class="bi bi-grip-vertical"></i>
+                    </span>`;
+
+                if (i < 0) {
+                    slots.push(`
+                        <div class="prompt-card belt-slot" ${dropAttrs(slot)}>
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <span class="slot-number">${slot + 1}</span>
+                                    ${handle}
+                                    <span class="trigger-badge mb-0">${escapeHtml(key)}</span>
+                                    <span class="muted" style="font-size: 0.8rem;">Not in this file</span>
+                                </div>
+                                <div class="d-flex gap-2 flex-shrink-0">${moveButtons}${removeButton}</div>
+                            </div>
+                        </div>`);
+                    continue;
+                }
+
+                const prompt = prompts[i];
+                slots.push(`
+                    <div class="prompt-card belt-slot" ${dropAttrs(slot)}>
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="slot-number">${slot + 1}</span>
+                                ${handle}
+                                <span class="trigger-badge mb-0">${escapeHtml(triggerLabel(prompt))}</span>
+                                ${tagsFor(prompt)}
+                            </div>
+                            <div class="d-flex gap-2 flex-shrink-0 flex-wrap justify-content-end">
+                                ${moveButtons}
+                                <button class="btn-plain btn-icon" onclick="copyPrompt(${i})" title="Copy content (key ${slot + 1})" aria-label="Copy content">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                                <button class="btn-plain btn-icon" onclick="editPrompt(${i})" title="Edit" aria-label="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                ${removeButton}
+                            </div>
+                        </div>
+                        ${foldedContent(prompt)}
+                    </div>`);
+            }
+
+            promptContainer.innerHTML =
+                '<p class="belt-hint">Drag the grip or use the arrows to rank. Press 1 to 8 to copy a slot.</p>' +
+                slots.join('');
+            markFoldable();
+        }
+
+        // Fold or unfold the full content of one card
+        function toggleFold(button) {
+            const box = button.previousElementSibling;
+            const folded = box.classList.toggle('folded');
+            button.textContent = folded ? 'Show all' : 'Show less';
+        }
+
+        // Copy a snippet's content to the clipboard
+        async function copyPrompt(index) {
+            if (index < 0 || index >= prompts.length) {
+                showToast('Invalid snippet index', 'error');
+                return;
+            }
+
+            const text = replaceText(prompts[index]);
+            try {
+                // Never hang: if the clipboard API does not answer, use the fallback
+                await Promise.race([
+                    navigator.clipboard.writeText(text),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('clipboard timeout')), 1500))
+                ]);
+            } catch (err) {
+                // Fallback for pages opened from disk where the clipboard API is blocked
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                const ok = document.execCommand('copy');
+                area.remove();
+                if (!ok) {
+                    showToast('Copy failed. Open edit and copy from there.', 'error');
+                    return;
+                }
+            }
+            showToast(`Copied ${triggerLabel(prompts[index])}`, 'success');
         }
 
         // Edit prompt
         function editPrompt(index) {
             if (index < 0 || index >= prompts.length) {
-                showToast('Invalid prompt index', 'error');
+                showToast('Invalid snippet index', 'error');
                 return;
             }
-            
+
             currentEditIndex = index;
             const prompt = prompts[index];
-            modalTitle.textContent = 'Edit Prompt';
-            triggerInput.value = prompt.trigger || '';
-            replaceInput.value = prompt.replace || '';
+            modalTitle.textContent = 'Edit snippet';
+            setTriggerField(prompt);
+            setReplaceField(prompt);
             varsInput.value = prompt.vars ? jsyaml.dump(prompt.vars).trim() : '';
             clearValidation();
             promptModal.show();
@@ -1034,48 +1761,62 @@
         // Duplicate prompt
         function duplicatePrompt(index) {
             if (index < 0 || index >= prompts.length) {
-                showToast('Invalid prompt index', 'error');
+                showToast('Invalid snippet index', 'error');
                 return;
             }
-            
+
             const prompt = prompts[index];
             const newPrompt = JSON.parse(JSON.stringify(prompt));
-            
-            // Generate unique trigger
-            let counter = 1;
-            let newTrigger = `${prompt.trigger}_copy`;
-            while (prompts.some(p => p.trigger === newTrigger)) {
-                newTrigger = `${prompt.trigger}_copy${counter}`;
-                counter++;
+            const taken = new Set(prompts.flatMap(getTriggers));
+
+            const withSuffix = base => {
+                let candidate = `${base}_copy`;
+                let counter = 1;
+                while (taken.has(candidate)) {
+                    candidate = `${base}_copy${counter}`;
+                    counter++;
+                }
+                taken.add(candidate);
+                return candidate;
+            };
+
+            if (Array.isArray(newPrompt.triggers)) {
+                newPrompt.triggers = newPrompt.triggers.map(t => withSuffix(String(t)));
+            } else if (newPrompt.trigger !== undefined && newPrompt.trigger !== null) {
+                newPrompt.trigger = withSuffix(String(newPrompt.trigger));
             }
-            newPrompt.trigger = newTrigger;
-            
+
             prompts.push(newPrompt);
             hasUnsavedChanges = true;
             renderPrompts();
-            showToast(`Duplicated prompt with trigger: ${newTrigger}`, 'success');
+            showToast(`Duplicated as ${triggerLabel(newPrompt)}`, 'success');
         }
 
         // Delete prompt with confirmation
         function deletePrompt(index) {
             if (index < 0 || index >= prompts.length) {
-                showToast('Invalid prompt index', 'error');
+                showToast('Invalid snippet index', 'error');
                 return;
             }
-            
+
             const prompt = prompts[index];
-            if (confirm(`Are you sure you want to delete the prompt "${prompt.trigger}"?`)) {
+            if (confirm(`Delete the snippet "${triggerLabel(prompt)}"?`)) {
+                const beltSlot = toolbeltSlotOf(index);
+                if (beltSlot >= 0) {
+                    toolbelt.splice(beltSlot, 1);
+                    saveToolbelt();
+                }
                 prompts.splice(index, 1);
                 hasUnsavedChanges = true;
                 renderPrompts();
-                showToast('Prompt deleted successfully', 'success');
+                showToast('Snippet deleted', 'success');
             }
         }
 
         // Escape HTML to prevent XSS
         function escapeHtml(text) {
             const div = document.createElement('div');
-            div.textContent = text || '';
+            div.textContent = text === null || text === undefined ? '' : String(text);
             return div.innerHTML;
         }
 
@@ -1096,26 +1837,30 @@
                     exportBtn.click();
                 }
             }
-            
-            // Ctrl+N to add new prompt
+
+            // Ctrl+N to add a snippet
             if (e.ctrlKey && e.key === 'n') {
                 e.preventDefault();
                 if (addPromptBtn.style.display !== 'none') {
                     addPromptBtn.click();
                 }
             }
-            
-            // Escape to close modal
-            if (e.key === 'Escape' && promptModal._isShown) {
-                promptModal.hide();
+
+            // 1 to 8 copies that toolbelt slot, unless you are typing or a dialog is open
+            if (/^[1-8]$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat) {
+                const target = e.target;
+                const typing = target.closest && target.closest('input, textarea, select, [contenteditable="true"]');
+                if (typing || document.querySelector('.modal.show') || !originalYamlContent) return;
+                const index = findByKey(toolbelt[Number(e.key) - 1]);
+                if (index >= 0) {
+                    e.preventDefault();
+                    copyPrompt(index);
+                }
             }
         });
 
-        // Initialize tooltips
-        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl);
-        });
+        // First render restores the saved view and toolbelt state
+        renderPrompts();
     </script>
 </body>
 </html>

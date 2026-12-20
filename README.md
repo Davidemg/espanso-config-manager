@@ -1,34 +1,64 @@
-# Prompt Library
+# Espanso Configuration Manager
 
-A minimal web-based manager for Espanso configuration files.  
-View, search, and manage your Espanso YAML prompt files efficiently.
+Your Espanso snippets, finally readable.
 
-![Screenshot](./screenshot.png)
+One HTML file. Open it, load your `base.yml`, and every snippet you own is on one screen: search it, read it in full, copy it, edit it. Keep your eight favourites one keypress away.
 
+No install. No account. Your YAML never leaves your machine.
 
-## Features
+![Toolbelt view: eight ranked favourites, each one keypress away](docs/toolbelt.jpg)
 
-- Search prompts by trigger, content, or description
-- Load Espanso YAML files directly in the browser
-- Grid and list views for prompt management
-- Displays total prompt count
-- 100% client-side; no data leaves your machine
+## Why
 
-## Usage
+Espanso is brilliant at expanding text and terrible at showing you what you have. After a year your `base.yml` is 800 lines of prompts, templates and one-liners you forgot you wrote. This puts them back in front of you.
 
-1. Clone or download this repository.
+## What you get
+
+- **Toolbelt.** Star up to 8 snippets. Rank them by dragging or with the arrows. Press `1` to `8` anywhere on the page (outside a text field) to copy that slot.
+- **Three views.** Cards show the full text. Grid shows every trigger at a glance. List gives you one line per snippet.
+- **Search everything.** Triggers, alternative triggers, regex patterns and the text itself.
+- **Read in full.** Long prompts fold to a few lines, and Show all opens them.
+- **Copy in one click.** Every snippet has a copy button.
+- **Edit safely.** Change a trigger or its text. Settings like `word`, `right_word`, `vars` and `regex` are kept, and so are leading blank lines.
+- **Real Espanso files.** It reads `trigger`, `triggers` and `regex` matches, plus `form` and `image_path` ones. It warns about duplicate triggers instead of refusing the file.
+
+![List view: one line per snippet, starred favourites on top](docs/list.jpg)
+
+## Try it in 30 seconds
+
+1. Download or clone this repository.
 2. Open `index.html` in your browser.
-3. Click "Load YAML File" to import and manage your prompts.
+3. Click **Load YAML file** and pick `examples/demo.yml` to look around, or your own file.
 
-## File Support
+Your own matches usually live here:
 
-- Compatible with `base.yml`, `default.yml`, and custom Espanso YAML files.
+| OS | Path |
+| --- | --- |
+| Windows | `%APPDATA%\espanso\match\base.yml` |
+| macOS | `~/Library/Application Support/espanso/match/base.yml` |
+| Linux | `~/.config/espanso/match/base.yml` |
+
+Run `espanso path` if yours is somewhere else.
+
+![Cards view: full text, star, copy, edit, duplicate and delete](docs/cards.jpg)
+
+## Saving changes
+
+Edits, new snippets and deletes stay in the page until you click **Save to file**. That downloads a rewritten copy of your YAML. Replace your `base.yml` with it, and Espanso picks up the change.
+
+Two things to know:
+
+- The saved file is rewritten from the parsed YAML, so comments in the original are not kept. Keep a backup if your comments matter.
+- The toolbelt and your chosen view are stored in your browser, not in the YAML. They stay on the machine and browser where you set them.
+
+## Privacy
+
+Everything runs in your browser. The file you load is read locally and never uploaded. The page fetches Bootstrap, js-yaml and the JetBrains Mono font from public CDNs, so it needs an internet connection the first time.
 
 ## Credits
 
-Developed independently, with inspiration from the Espanso community.  
-Discovered [`espanso-gui`](https://github.com/unobserved-io/espanso-gui) by Ricky Kresslein after building this version.
+Built independently, with thanks to the Espanso community. After building this I found [`espanso-gui`](https://github.com/unobserved-io/espanso-gui) by Ricky Kresslein, which is worth a look too.
 
 ## License
 
-MIT License. Free to use and modify. 🛠
+MIT. Free to use and modify.

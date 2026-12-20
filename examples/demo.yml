@@ -1,0 +1,95 @@
+# Demo match file for Espanso Configuration Manager.
+# Load it with "Load YAML file" to try the viewer without your own config.
+
+matches:
+  - trigger: ":standup"
+    replace: |
+      Yesterday:
+      -
+
+      Today:
+      -
+
+      Blockers:
+      - none
+
+  - trigger: ":review"
+    replace: |
+      Review this code as a senior engineer.
+      1. Point out bugs and edge cases first.
+      2. Then readability and naming.
+      3. Suggest the smallest change that fixes each issue.
+      Keep it short. Quote the line you mean.
+
+  - trigger: ":tldr"
+    replace: "Summarise the text above in three bullet points, plain words, no fluff."
+
+  - trigger: ":mail"
+    replace: |
+      Hi [name],
+
+      Thanks for your message. Short answer: [answer].
+
+      Next step: [who does what, by when].
+
+      Best,
+      [me]
+
+  - trigger: ":bug"
+    replace: |
+      ## Bug report
+      What happened:
+      What I expected:
+      Steps to reproduce:
+      1.
+      2.
+      Version / browser:
+
+  - triggers: [":shrug", ":idk"]
+    word: true
+    replace: "¯\\_(ツ)_/¯"
+
+  - trigger: ":date"
+    replace: "{{today}}"
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%Y-%m-%d"
+
+  - trigger: ":meet"
+    replace: |
+      # Meeting notes {{today}}
+      Attendees:
+      Decisions:
+      Actions:
+    vars:
+      - name: today
+        type: date
+        params:
+          format: "%d %B %Y"
+
+  - trigger: ":eli5"
+    replace: "Explain this like I am five, then give one real example."
+
+  - trigger: ":pros"
+    replace: "List the three strongest pros and the three strongest cons, then give your recommendation in one line."
+
+  - trigger: ":todo"
+    right_word: true
+    replace: |
+      - [ ]
+      - [ ]
+      - [ ]
+
+  - trigger: ":thx"
+    replace: "Thanks a lot, much appreciated!"
+
+  - trigger: ":lgtm"
+    replace: "Looks good to me. Approving."
+
+  - trigger: ":arrow"
+    replace: "→"
+
+  - regex: ":rep(?P<count>\\d+)x"
+    replace: "Repeat the last step {{count}} times."
