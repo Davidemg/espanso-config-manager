@@ -640,6 +640,27 @@
             margin-top: 0.3rem;
         }
 
+        /* Where Espanso keeps its matches; paste it into the file dialog */
+        .folder-hint {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .folder-hint code {
+            color: var(--text);
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        @media (max-width: 767.98px) {
+            .folder-hint { justify-content: flex-start; }
+        }
+
         .save-note {
             color: var(--text-muted);
             font-size: 0.8rem;
@@ -689,6 +710,13 @@
                             <i class="bi bi-upload"></i>
                             Load YAML file
                         </label>
+                    </div>
+                    <div class="folder-hint">
+                        <span>Your file:</span>
+                        <code>%APPDATA%\espanso\match</code>
+                        <button type="button" class="star-btn" id="copyFolderBtn" title="Copy folder path" aria-label="Copy folder path">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -745,7 +773,7 @@
                 </button>
             </div>
             <p class="save-note" id="saveNote" style="display: none;">
-                Save to file downloads a rewritten copy. Comments in the YAML are not kept.
+                Save to file downloads a rewritten copy. In the Save As dialog, paste %APPDATA%\espanso\match in the address bar and save over base.yml. Comments in the YAML are not kept.
             </p>
         </div>
     </div>
@@ -1594,10 +1622,20 @@
                                 <span class="list-trigger">${escapeHtml(triggerLabel(prompt))}</span>
                                 <span class="list-preview">${escapeHtml(firstLine(prompt))}</span>
                                 <span class="list-tags">${tagsFor(prompt)}</span>
-                                <button class="btn-plain btn-icon" title="Copy content" aria-label="Copy content"
-                                        onclick="event.stopPropagation(); copyPrompt(${i})">
-                                    <i class="bi bi-clipboard"></i>
-                                </button>
+                                <div class="d-flex gap-2">
+                                    <button class="btn-plain btn-icon" title="Edit" aria-label="Edit"
+                                            onclick="event.stopPropagation(); editPrompt(${i})">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn-plain btn-icon" title="Copy content" aria-label="Copy content"
+                                            onclick="event.stopPropagation(); copyPrompt(${i})">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <button class="btn-plain btn-icon" title="Delete" aria-label="Delete"
+                                            onclick="event.stopPropagation(); deletePrompt(${i})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
                             </div>`;
                     }).join('');
                 } else {
@@ -1874,6 +1912,30 @@
                     e.preventDefault();
                     copyPrompt(index);
                 }
+            }
+        });
+
+        // Copy the Espanso folder path; paste it into the file dialog's address bar.
+        // Windows expands %APPDATA% itself. A page cannot open that folder directly.
+        const ESPANSO_FOLDER = '%APPDATA%\\espanso\\match';
+        document.getElementById('copyFolderBtn').addEventListener('click', async function() {
+            const done = () => showToast('Folder path copied. Paste it into the file dialog\'s address bar.', 'success');
+            try {
+                await Promise.race([
+                    navigator.clipboard.writeText(ESPANSO_FOLDER),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500))
+                ]);
+                done();
+            } catch (err) {
+                const area = document.createElement('textarea');
+                area.value = ESPANSO_FOLDER;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                const ok = document.execCommand('copy');
+                area.remove();
+                ok ? done() : showToast(`Copy failed. Type ${ESPANSO_FOLDER} instead.`, 'error');
             }
         });
 
