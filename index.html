@@ -615,7 +615,11 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Modal */
+        /* Modal: centred, with a lighter dim behind it */
+        .modal-backdrop {
+            --bs-backdrop-opacity: 0.3;
+        }
+
         .modal-content {
             background: #10223d;
             border: 1px solid var(--line-strong);
@@ -780,7 +784,7 @@
 
     <!-- Add/Edit Prompt Modal -->
     <div class="modal fade" id="promptModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">
@@ -813,7 +817,7 @@
                         <i class="bi bi-trash"></i>Delete
                     </button>
                     <button type="button" class="btn-plain" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn-plain" id="savePromptBtn">Save snippet</button>
+                    <button type="button" class="btn-plain" id="savePromptBtn">Save</button>
                 </div>
             </div>
         </div>
