@@ -19,7 +19,7 @@ Espanso is brilliant at expanding text and terrible at showing you what you have
 - **Search everything.** Triggers, alternative triggers, regex patterns and the text itself.
 - **Read in full.** Long prompts fold to a few lines, and Show all opens them.
 - **Copy in one click.** Every snippet has a copy button.
-- **Edit safely.** Change a trigger or its text. Settings like `word`, `right_word`, `vars` and `regex` are kept, and so are leading blank lines.
+- **Edit safely.** Change a trigger or its text, or delete the snippet from the same dialog, in any view. Settings like `word`, `right_word`, `vars` and `regex` are kept, and so are leading blank lines.
 - **Real Espanso files.** It reads `trigger`, `triggers` and `regex` matches, plus `form` and `image_path` ones. It warns about duplicate triggers instead of refusing the file.
 
 ![List view: one line per snippet, starred favourites on top](docs/list.jpg)
