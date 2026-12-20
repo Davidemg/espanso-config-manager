@@ -38,7 +38,7 @@ Your own matches usually live here:
 | macOS | `~/Library/Application Support/espanso/match/base.yml` |
 | Linux | `~/.config/espanso/match/base.yml` |
 
-Run `espanso path` if yours is somewhere else.
+Tip: paste the path into the file dialog's address bar and press Enter. On Windows the page has a copy button for it, and the dialog remembers the folder next time. Run `espanso path` if yours is somewhere else.
 
 ![Cards view: full text, star, copy, edit, duplicate and delete](docs/cards.jpg)
 
