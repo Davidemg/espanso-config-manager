@@ -14,13 +14,13 @@ Espanso is brilliant at expanding text and terrible at showing you what you have
 
 ## What you get
 
-- **Toolbelt.** Star up to 8 snippets. Rank them by dragging or with the arrows. Press `1` to `8` anywhere on the page (outside a text field) to copy that slot.
+- **Toolbelt.** Star up to 8 snippets and they sit in one row of slots, like a skill bar. Click a slot or press `1` to `8` (outside a text field) to copy it. Drag to rank, or use Shift with the arrow keys. The panel under the bar shows the full text.
 - **Three views.** Cards show the full text. Grid shows every trigger at a glance. List gives you one line per snippet.
 - **Search everything.** Triggers, alternative triggers, regex patterns and the text itself.
 - **Read in full.** Long prompts fold to a few lines, and Show all opens them.
 - **Copy in one click.** Every snippet has a copy button.
 - **Edit safely.** Change a trigger or its text, or delete the snippet from the same dialog, in any view. Settings like `word`, `right_word`, `vars` and `regex` are kept, and so are leading blank lines.
-- **Real Espanso files.** It reads `trigger`, `triggers` and `regex` matches, plus `form` and `image_path` ones. It warns about duplicate triggers instead of refusing the file.
+- **Real Espanso files.** It reads `trigger`, `triggers` and `regex` matches, plus `form` and `image_path` ones. Files with only `imports` or `global_vars` load too. It warns about duplicate triggers instead of refusing the file.
 
 ![List view: one line per snippet, starred favourites on top](docs/list.jpg)
 
